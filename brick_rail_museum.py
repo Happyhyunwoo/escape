@@ -1,4 +1,4 @@
-"""JUAN BRICK MUSEUM V3 — original child-friendly 3D quiz escape game.
+"""JUAN BRICK MUSEUM V4 — original child-friendly 3D quiz escape game.
 Run: streamlit run brick_rail_museum_v3.py
 Requires Streamlit and an internet connection for the Three.js CDN.
 All models, UI and sound effects are generated in the browser.
@@ -206,12 +206,19 @@ function carDoors(root,ex,carIndex,locations){
    modelBox(.44,.92,.04,0x30485c,0,1.17,-.021*side,group,.1,.48);
    modelBox(.36,.12,.07,0xa4adb4,0,.73,.01*side,group);
    const person=new T.Group();group.add(person);person.position.set(0,.76,.075*side);person.rotation.y=side===1?0:Math.PI;person.visible=false;
-   const shirt=[0x226ac4,0xe64a35,0x36a35d,0x9a65bc,0xf0a326][EXHIBITS.indexOf(ex)];
-   for(const x of [-.045,.045]){box(.078,.16,.085,0x243d62,x,.08,0,person);box(.078,.04,.115,0x243d62,x,.02,.018,person)}
-   box(.18,.19,.10,shirt,0,.25,0,person);
-   for(const x of [-.116,.116]){box(.047,.15,.065,shirt,x,.25,0,person);cylinder(.028,.028,.045,0xffcf36,x,.155,.015,person,10)}
-   cylinder(.079,.079,.13,0xffcf36,0,.415,0,person,16);cylinder(.04,.04,.025,0xffcf36,0,.49,0,person,12);
-   for(const x of [-.028,.028])box(.013,.019,.006,0x20252b,x,.43,.078,person);box(.045,.009,.006,0x503321,0,.395,.078,person);
+   const k=EXHIBITS.indexOf(ex),shirt=[0xc5a16b,0xf3c62e,0xf4f4ef,0x7546a6,0x278b57][k];
+   const B=(w,h,d,c,x,y,z)=>modelBox(w,h,d,c,x,y,z,person,0,.38);
+   const C=(r,t,h,c,x,y,z)=>cylinder(r,t,h,c,x,y,z,person,16);
+   for(const x of [-.045,.045]){B(.078,.16,.085,k===1?0x378b38:0x263b53,x,.08,0);B(.078,.04,.115,0x263b53,x,.02,.018)}
+   B(.18,.19,.10,shirt,0,.25,0);
+   for(const x of [-.116,.116]){B(.047,.15,.065,shirt,x,.25,0);C(.028,.028,.045,0xffcf36,x,.155,.015)}
+   C(.079,.079,.13,0xffcf36,0,.415,0);C(.04,.04,.025,0xffcf36,0,.49,0);
+   for(const x of [-.028,.028])B(.013,.019,.006,0x20252b,x,.43,.078);B(.045,.009,.006,0x503321,0,.395,.078);
+   if(k===0){C(.135,.135,.018,0x76502d,0,.485,0);C(.075,.09,.07,0xb28a53,0,.525,0);B(.15,.16,.08,0x79502e,0,.25,-.085);for(const x of [-.05,.05]){B(.022,.18,.012,0x79502e,x,.25,.057);B(.05,.045,.014,0xe6c99a,x,.22,.065)}C(.035,.035,.07,0x303b40,.10,.16,.08)}
+   if(k===1){for(let y=.19;y<.58;y+=.043)for(let x of [-.065,-.022,.022,.065]){if(y>.35&&Math.abs(x)<.05&&y<.49)continue;const m=new T.Mesh(new T.SphereGeometry(.027,8,6),finishMat(0xffd33b,0,.42));m.position.set(x,y,.09);person.add(m)}for(const x of [-.09,.09]){const leaf=B(.07,.32,.055,0x399c46,x,.28,.04);leaf.rotation.z=x>0?-.23:.23}C(.025,.045,.055,0x78a744,0,.59,0)}
+   if(k===2){C(.112,.112,.15,0xf1f3f4,0,.45,0);B(.15,.075,.018,0x314b67,0,.445,.106);B(.13,.09,.08,0xaab6c4,0,.25,-.09);B(.10,.055,.018,0x547b9a,0,.26,.06);B(.025,.02,.02,0xe65242,.04,.27,.075)}
+   if(k===3){C(.12,.12,.025,0x38255b,0,.49,0);C(.008,.085,.15,0x7546a6,0,.57,0);B(.20,.23,.025,0x482b78,0,.25,-.07);C(.012,.012,.25,0x9b6b35,.15,.22,.05);const star=new T.Mesh(new T.OctahedronGeometry(.045),finishMat(0xffd34a));star.position.set(.15,.37,.05);person.add(star)}
+   if(k===4){C(.10,.11,.10,0x278b57,0,.49,0);for(const x of [-.055,.055]){const eye=new T.Mesh(new T.SphereGeometry(.038,10,8),finishMat(0x75bd57));eye.position.set(x,.55,.045);person.add(eye)}B(.12,.15,.025,0xb5d86b,0,.25,.065);for(let j=0;j<4;j++){const spike=new T.Mesh(new T.ConeGeometry(.035,.075,4),finishMat(0xf4a23b));spike.position.set(0,.19+j*.085,-.10);spike.rotation.x=-Math.PI/2;person.add(spike)}}
    doorPeople.push({node:person,ex:EXHIBITS.indexOf(ex),door:null});
    for(let dir of [-1,1]){
      const leaf=new T.Group();leaf.position.set(dir*.105,0,0);group.add(leaf);
@@ -369,6 +376,14 @@ function buildCabin(i){
  }
  for(const z of [-5.99,5.99]){b(3.4,2.64,.13,a.wall,0,1.32,z);b(.98,2.05,.14,a.trim,0,1.02,z-Math.sign(z)*.08,.2);b(.62,.73,.15,0x7998aa,0,1.43,z-Math.sign(z)*.09,.1,.2);const label=panel(z<0?ex.name:'박물관으로 돌아가기 · E',0,2.34,z-Math.sign(z)*.12,1.8,.25,'#3c687c',room);if(z>0)label.rotation.y=Math.PI;}
  for(let z=-5;z<=5;z+=2)b(.48,.035,1.55,0xfff9e9,0,2.58,z);
+ // Cabin-only procedural materials and details, no external assets.
+ function texture(base,kind){const cv=document.createElement('canvas');cv.width=cv.height=256;const c=cv.getContext('2d');c.fillStyle='#'+base.toString(16).padStart(6,'0');c.fillRect(0,0,256,256);let seed=37;for(let n=0;n<8500;n++){seed=(seed*1664525+1013904223)>>>0;const x=seed%256;seed=(seed*1664525+1013904223)>>>0;const y=seed%256;c.fillStyle=n%2?'rgba(255,255,255,.09)':'rgba(0,0,0,.09)';c.fillRect(x,y,kind==='fabric'?2:1,1)}const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(kind==='floor'?8:2,kind==='floor'?24:2);return t}
+ const fabric=texture(a.seat,'fabric'),floorTex=texture(a.floor,'floor');
+ room.traverse(o=>{if(o.isMesh&&o.material?.color){const h=o.material.color.getHex();if(h===a.seat||h===a.floor){o.material=o.material.clone();o.material.color.setHex(0xffffff);o.material.map=h===a.seat?fabric:floorTex;o.material.roughness=.92}}});
+ // Curved ceiling shoulders, continuous warm light strips and ventilation slots.
+ for(const side of [-1,1]){const shoulder=b(.52,.12,11.85,a.wall,side*1.45,2.43,0);shoulder.rotation.z=side*.55;modelBox(.055,.035,11.7,0xfff5df,side*.91,2.53,0,room,0,.4,0xffe7bf);for(let j=0;j<35;j++)b(.075,.022,.12,0x777f83,side*1.42,2.39,-5.6+j*.32);for(let j=0;j<8;j++){const z=-5.25+j*1.5;const cv=document.createElement('canvas');cv.width=512;cv.height=256;const ctx=cv.getContext('2d');const grad=ctx.createLinearGradient(0,0,0,256);grad.addColorStop(0,'#92c5e6');grad.addColorStop(.65,'#e4edf0');grad.addColorStop(1,'#739a65');ctx.fillStyle=grad;ctx.fillRect(0,0,512,256);for(let n=0;n<9;n++){ctx.fillStyle=n%2?'#719b76':'#92ad85';ctx.beginPath();ctx.moveTo(n*70-60,220);ctx.lineTo(n*70+30,100+(n*37)%65);ctx.lineTo(n*70+140,220);ctx.fill()}ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(0,0,512,8);const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;const win=new T.Mesh(new T.PlaneGeometry(1.12,.76),new T.MeshBasicMaterial({map:tex}));win.position.set(side*1.505,1.52,z);win.rotation.y=-side*Math.PI/2;room.add(win);b(.055,.035,1.22,0xc6c9c8,side*1.49,1.10,z);if(!metro){const tag=sign(String(j+1)+' A B / C D','#e5e4df','#384653',.35,.09,room);tag.position.set(side*1.04,2.19,z);tag.rotation.y=-side*Math.PI/2;}}}
+ if(!metro){for(let j=0;j<a.rows;j++){const z=-4.7+j*(9.4/(a.rows-1));for(const side of [-1,1])for(const x of [.81,1.28]){b(.25,.018,.035,0x9fa6aa,side*x,.87,z+.33);b(.07,.025,.022,0x353e45,side*x,.86,z+.35);b(.28,.12,.018,0x343b43,side*x,.58,z+.32);}}}else{for(const side of [-1,1])for(const z of [-1.9,1.9]){const map=sign('●  2호선  ·  순환선  ●','#f5f6f3','#25864b',.76,.15,room);map.position.set(side*1.46,2.14,z);map.rotation.y=-side*Math.PI/2;}}
+ for(const z of [-4,0,4]){const lamp=new T.PointLight(0xfff4df,7,5,2);lamp.position.set(0,2.38,z);room.add(lamp)}
  return room
 }
 const cabinCache=new Map();
