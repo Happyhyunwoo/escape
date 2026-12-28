@@ -1,12 +1,12 @@
-"""BRICK RAIL MUSEUM — original child-friendly 3D quiz escape game.
-Run: streamlit run brick_rail_museum.py
+"""BRICK RAIL MUSEUM V2 — original child-friendly 3D quiz escape game.
+Run: streamlit run brick_rail_museum_v2.py
 Requires Streamlit and an internet connection for the Three.js CDN.
 All models, UI and sound effects are generated in the browser.
 """
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.set_page_config(page_title="브릭 철도 박물관 | 퀴즈 탐험", page_icon="🚆", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="브릭 철도 박물관 V2 | 퀴즈 탐험", page_icon="🚆", layout="wide", initial_sidebar_state="collapsed")
 st.markdown("""<style>.stApp{background:#e8f1f6}[data-testid="stHeader"]{background:transparent}.block-container{max-width:1200px;padding-top:.8rem;padding-bottom:1rem}</style>""", unsafe_allow_html=True)
 
 GAME_HTML = r'''<!doctype html>
@@ -18,8 +18,9 @@ GAME_HTML = r'''<!doctype html>
 .overlay{position:absolute;inset:0;z-index:10;background:linear-gradient(120deg,#d4e9f3f7,#dbeaf2ab);display:flex;justify-content:center;align-items:center;padding:14px;overflow:auto}.overlay[hidden]{display:none}.panel{width:min(490px,100%);background:#fffdf3;border:3px solid #c9dce3;border-radius:16px;box-shadow:5px 6px #8ba7b2aa;padding:22px;text-align:center}.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#507a96}.panel h1{font-size:clamp(24px,5vw,39px);line-height:1.13;color:#173d58;margin:9px 0}.panel p{font-size:14px;line-height:1.6;color:#496274;margin:8px 0 15px}.trainTags{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px 0 15px}.tag{font-size:11px;font-weight:800;padding:5px 8px;border-radius:4px;background:#e5eef4;color:#2a4a65}.primary{padding:12px 17px;width:100%;border:1px solid #ffdf87;border-bottom:4px solid #ba8a26;border-radius:8px;background:#ffd160;color:#1c3b50;font-weight:950;font-size:16px}.primary:active{transform:translateY(2px)}.plain{border:0;background:none;text-decoration:underline;color:#43697f;font-size:12px;padding:8px 4px}.quizPanel{width:min(520px,100%);text-align:left;padding:20px}.quizPanel h2{font-size:clamp(20px,4vw,29px);line-height:1.35;margin:8px 0 15px;word-break:keep-all}.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answer{display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center;font-weight:850;font-size:17px;padding:10px 6px;background:#e6f1f7;border:2px solid #b5d0dc;border-bottom:4px solid #8db1c5;border-radius:9px;color:#1f435c}.answer.good{background:#cef0d4;border-color:#69ae77}.answer.wrong{background:#ffebc4;border-color:#dfa44c}.answer:disabled{opacity:1;cursor:default}.feedback{min-height:37px;font-size:13px;line-height:1.5;margin:12px 0;color:#305974;font-weight:700}.row{display:flex;gap:8px;align-items:center}.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px;background:#f9fcfd;border:1px solid #a9c4d5;border-radius:12px;padding:9px;touch-action:none}.dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,37px);gap:4px}.control{border:1px solid #a8c3d4;border-bottom:3px solid #88abba;color:#1d4861;background:#e6f1f7;border-radius:7px;font-size:18px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none}.control.active{background:#fbd05b;border-color:#d6a437}.actionRow{display:flex;align-items:center;gap:6px}.actionRow .btn{padding:12px 10px}.actionRow .interact{background:#ffcf5b;border-color:#d2a342;font-size:14px}.actionRow .ready{background:#8bdba3;border-color:#519b6a}.instructions{font-size:11px;color:#557184;margin:7px 3px;line-height:1.5}.controls small{display:block;color:#557184;font-size:10px}.error{font-size:12px;color:#a5522c;margin:6px 0;line-height:1.5}.celebration{font-size:37px;margin:0;letter-spacing:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 .shell:fullscreen{background:#e8f1f6;max-width:none;width:100%;overflow:auto}.shell:fullscreen #stage{height:calc(100vh - 155px);min-height:280px;max-height:none}
 @media(max-width:540px){.shell{padding:4px}.top{margin-bottom:6px}.brand{font-size:19px}.brand small{font-size:8px;letter-spacing:1px}.btn{font-size:10px;padding:6px}.topButtons{gap:3px}#stage{height:390px;border-width:2px}.panel{padding:13px;border-width:2px}.panel h1{font-size:25px}.panel p{font-size:12px;margin:7px 0}.tag{font-size:10px}.primary{padding:10px}.stats{margin:5px;gap:4px}.badge{padding:5px 6px;font-size:10px}.badge strong{font-size:13px}.keyIcon{font-size:14px}#minimap{width:93px;height:82px;top:44px;right:6px}#hint{top:44px;left:6px;max-width:calc(100% - 109px);font-size:11px;padding:6px}#toast{font-size:11px;bottom:8px;padding:7px}.controls{padding:5px;gap:3px}.dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,34px);gap:3px}.actionRow{gap:3px}.actionRow .btn{font-size:11px;padding:8px 6px}.actionRow .interact{font-size:12px}.quizPanel h2{font-size:20px;margin:5px 0 8px}.answer{min-height:43px;font-size:14px}.feedback{min-height:26px;font-size:12px;margin:8px 0}.quizPanel .eyebrow{font-size:10px}}
+.exhibitTools{margin-top:7px;display:flex;justify-content:space-between;align-items:center;gap:5px;background:#fff;border:1px solid #b6cbd9;border-radius:9px;padding:7px 9px;font-size:12px;font-weight:750;color:#31556e}.toolButtons{display:flex;gap:5px;flex-wrap:wrap}.toolButtons .btn{padding:7px 9px}.toolButtons #exitCabinBtn{background:#ffd160;border-color:#bc933a}@media(max-width:540px){.exhibitTools{flex-wrap:wrap;font-size:10px;padding:5px}.toolButtons .btn{padding:6px;font-size:10px}}
 </style></head><body>
-<main class="shell"><header class="top"><div class="brand">브릭 철도 박물관<small>BRICK RAIL MUSEUM · QUIZ QUEST</small></div><div class="topButtons"><button id="soundBtn" class="btn" aria-pressed="true">♪ 소리</button><button id="pauseBtn" class="btn" disabled>Ⅱ 정지</button><button id="resetBtn" class="btn" disabled>↻ 처음</button></div></header>
+<main class="shell"><header class="top"><div class="brand">브릭 철도 박물관<small>BRICK RAIL MUSEUM · MODEL EDITION</small></div><div class="topButtons"><button id="soundBtn" class="btn" aria-pressed="true">♪ 소리</button><button id="pauseBtn" class="btn" disabled>Ⅱ 정지</button><button id="resetBtn" class="btn" disabled>↻ 처음</button></div></header>
 <div id="stage"><div id="view"></div><div id="hud" hidden><div class="stats"><div class="badge">열쇠 <strong id="count">0/5</strong></div><div class="badge keys" id="keyIcons" aria-label="수집한 열쇠"></div><div class="spacer"></div><div class="badge">탐험 <span id="time">00:00</span></div></div><p id="hint">전시관의 퀴즈 단말기로 가 보세요.</p><canvas id="minimap" width="200" height="176" aria-label="박물관 지도"></canvas><div id="cross">+</div><div id="toast" hidden role="status"></div></div>
 <div id="intro" class="overlay"><div class="panel"><div class="eyebrow">다섯 열쇠를 찾아라!</div><h1>기차들의 비밀<br>브릭 철도 박물관</h1><p>다섯 전시관을 둘러보고 퀴즈를 풀어요.<br>열쇠 5개를 모아 황금 출입문을 열면 성공!</p><div class="trainTags"><span class="tag">🚄 KTX-산천</span><span class="tag">🚄 KTX-청룡</span><span class="tag">🚆 ITX-새마을</span><span class="tag">🚃 무궁화호</span><span class="tag">🚇 2호선</span></div><p>상식 · 수학 · 넌센스 · 과학<br>틀려도 괜찮아요. 힌트를 보고 다시 풀 수 있어요.</p><button class="primary" id="startBtn">탐험 시작!</button><div id="loadMsg" class="error" role="status"></div><button id="guideBtn" class="plain">조작 방법 보기</button><p id="guideText" hidden>W/A/S/D로 이동, 마우스 드래그나 ←/→로 시점 회전, E로 조사해요. 휴대폰에서는 아래 버튼과 화면 드래그를 사용하세요.</p></div></div>
 <div id="quiz" class="overlay" hidden><section class="panel quizPanel" role="dialog" aria-label="퀴즈"><div class="eyebrow" id="quizCategory"></div><h2 id="question"></h2><div id="answers" class="answers"></div><div id="feedback" class="feedback" aria-live="polite"></div><button id="continueBtn" class="primary" hidden>열쇠 받기!</button><button id="closeQuiz" class="plain">나중에 다시 풀기</button></section></div>
@@ -27,17 +28,17 @@ GAME_HTML = r'''<!doctype html>
 <div id="won" class="overlay" hidden><div class="panel"><p class="celebration">🏅 🚆 🔑</p><h1>박물관 탈출 성공!</h1><p id="winText"></p><button id="againBtn" class="primary">새로운 퀴즈로 다시 탐험</button></div></div>
 </div>
 <section class="controls" aria-label="조작 버튼"><div class="dpad"><span></span><button data-hold="forward" class="control" aria-label="앞으로">▲</button><span></span><button data-hold="left" class="control" aria-label="왼쪽 이동">◀</button><button data-hold="back" class="control" aria-label="뒤로">▼</button><button data-hold="right" class="control" aria-label="오른쪽 이동">▶</button></div><div class="actionRow"><button data-hold="turnLeft" class="control btn" aria-label="왼쪽 보기">↶</button><button data-hold="turnRight" class="control btn" aria-label="오른쪽 보기">↷</button><button id="interactBtn" class="btn interact" disabled>조사 · E</button><button id="fullBtn" class="btn" aria-label="전체화면">⛶</button></div></section>
-<p class="instructions">W/A/S/D 또는 방향 버튼 · 화면 드래그 / ← → 시점 · E 조사 · P 일시 정지 · F 전체화면</p><div class="sr" aria-live="polite" id="announce"></div></main>
+<section class="exhibitTools" aria-label="열차 체험"><span id="exhibitName">열차 가까이에서 체험할 수 있어요.</span><div class="toolButtons"><button id="doorBtn" class="btn" disabled>문 열기</button><button id="hornBtn" class="btn" disabled>경적</button><button id="cabinBtn" class="btn" disabled>객실 탐방</button><button id="exitCabinBtn" class="btn" hidden>박물관 복귀 · E</button></div></section><p class="instructions">W/A/S/D 또는 방향 버튼 · 화면 드래그 / ← → 시점 · E 조사 · P 일시 정지 · F 전체화면</p><div class="sr" aria-live="polite" id="announce"></div></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const WORLD={minX:-15.5,maxX:15.5,minZ:-14.5,maxZ:14.5};
 const EXHIBITS=[
- {name:'KTX-산천',short:'산천',category:'수학',x:-8.6,z:-9.2,side:-1,body:0xeff4f5,stripe:0x235fba,accent:0x98b5c8,shape:'sancheon'},
- {name:'KTX-청룡',short:'청룡',category:'과학',x:8.6,z:-9.2,side:1,body:0xddebf1,stripe:0x087ad1,accent:0x33b5df,shape:'cheongryong'},
- {name:'ITX-새마을',short:'새마을',category:'상식',x:-8.6,z:-1.2,side:-1,body:0xe8e9e7,stripe:0xd64b48,accent:0x426079,shape:'itx'},
- {name:'무궁화호',short:'무궁화',category:'넌센스',x:8.6,z:-1.2,side:1,body:0xf0e3c6,stripe:0xda6250,accent:0x2e62a0,shape:'mugunghwa'},
- {name:'서울 지하철 2호선',short:'2호선',category:'수학',x:-8.6,z:6.8,side:-1,body:0xe0e7ea,stripe:0x21a563,accent:0x197b53,shape:'metro'}
+ {name:'KTX-산천',short:'산천',category:'수학',x:-8.6,z:-9.2,side:-1,body:0xf0f2f0,stripe:0x415caa,accent:0x8899ad,shape:'sancheon'},
+ {name:'KTX-청룡',short:'청룡',category:'과학',x:8.6,z:-9.2,side:1,body:0x244b78,stripe:0xcfa74c,accent:0x253d54,shape:'cheongryong'},
+ {name:'ITX-새마을',short:'새마을',category:'상식',x:-8.6,z:-1.2,side:-1,body:0xbfc8ce,stripe:0xc7353d,accent:0x414b56,shape:'itx'},
+ {name:'무궁화호',short:'무궁화',category:'넌센스',x:8.6,z:-1.2,side:1,body:0xf1e7d1,stripe:0xcb443f,accent:0x2b5692,shape:'mugunghwa'},
+ {name:'서울 지하철 2호선',short:'2호선',category:'수학',x:-8.6,z:6.8,side:-1,body:0xc2cdd2,stripe:0x209154,accent:0x456e60,shape:'metro'}
 ];
 const BANK={
  '수학':[
@@ -103,43 +104,300 @@ function panel(text,x,y,z,w=3.2,h=.68,bg='#173f60',parent=scene){const s=sign(te
 function addObstacle(x,z,w,d){obstacles.push({x,z,w,d})}
 function free(x,z){const r=.27;return x>WORLD.minX+r&&x<WORLD.maxX-r&&z>WORLD.minZ+r&&z<WORLD.maxZ-r&&!obstacles.some(o=>Math.abs(x-o.x)<o.w/2+r&&Math.abs(z-o.z)<o.d/2+r)}
 function move(dx,dz){if(free(p.x+dx,p.z))p.x+=dx;if(free(p.x,p.z+dz))p.z+=dz}
-function wheel(x,z,parent){let w=cylinder(.28,.28,.14,0x233c4e,x,.52,z,parent,14);w.rotation.x=Math.PI/2;let hub=cylinder(.13,.13,.15,0x9cb1bc,x,.52,z+.01,parent,12);hub.rotation.x=Math.PI/2}
-function slope(w,d,c,x,y,z,parent){const sh=new T.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(w/2,.66);sh.lineTo(-w/2+.18,.12);sh.closePath();let geo=new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false});geo.translate(0,0,-d/2);let m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);parent.add(m);return m}
-function train(ex){
- const root=new T.Group();root.position.set(ex.x,.25,ex.z);scene.add(root);
- // Three stylized block vehicles per miniature display. Original bodies, no logos.
- const N=3,len=2.47;
- for(let i=0;i<N;i++){
-   const cx=(i-1)*2.64,lead=i===0;
-   box(len,.18,1.22,0x394c60,cx,.35,0,root);
-   for(let z of [-.63,.63])for(let x of [cx-.7,cx+.7])wheel(x,z,root);
-   if(lead&&(ex.shape==='sancheon'||ex.shape==='cheongryong')){
-     box(1.52,.98,1.12,ex.body,cx+.45,1.02,0,root);
-     slope(.93,1.12,ex.body,cx-.78,.56,0,root);
-     box(.43,.20,1.04,0x305574,cx-.55,1.23,0,root);
-     box(2.28,.18,1.15,ex.stripe,cx+.01,.77,0,root);
-     box(.85,.10,1.1,ex.accent,cx+.42,1.55,0,root);
-   }else{
-     brick(len,.99,1.12,lead&&ex.shape==='mugunghwa'?ex.accent:ex.body,cx,1.03,0,root,false);
-     box(len+.01,.18,1.16,ex.stripe,cx,.76,0,root);
-     box(len-.1,.12,1.05,ex.accent,cx,1.58,0,root);
-     if(lead){box(.06,.46,.91,ex.shape==='metro'?ex.stripe:0x203e5e,cx-len/2-.015,1.2,0,root);box(.07,.26,.65,0x78b7d2,cx-len/2-.05,1.22,0,root);for(const z of [-.36,.36])box(.08,.11,.16,0xffeb8e,cx-len/2-.06,.79,z,root)}
+// In-house faceted brick-model mesh design. Exterior proportions are deliberately compressed.
+const movingDoors=[],trains=[],dioramaMotion=[];
+const metalMats=new Map();
+function finishMat(color,metal=.30,rough=.38,glow=0){
+ const k=[color,metal,rough,glow].join(':');
+ if(!metalMats.has(k))metalMats.set(k,new T.MeshStandardMaterial({color,metalness:metal,roughness:rough,emissive:glow||0,emissiveIntensity:glow?.8:0,side:T.DoubleSide}));
+ return metalMats.get(k);
+}
+function modelBox(w,h,d,c,x,y,z,parent,metal=.25,rough=.39,glow=0){
+ const m=new T.Mesh(geom(w,h,d),finishMat(c,metal,rough,glow));m.position.set(x,y,z);parent.add(m);return m
+}
+function beam(a,b,w,c,parent){
+ const d=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),m=box(w,d.length(),w,c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,parent);
+ m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return m
+}
+const faceQueues=new WeakMap();
+function face(vertices,c,root,metal=.28,rough=.34,glow=0){
+ let batch=faceQueues.get(root);if(!batch){batch=new Map();faceQueues.set(root,batch)}
+ let k=[c,metal,rough,glow].join(':'),item=batch.get(k);if(!item){item={a:[],material:finishMat(c,metal,rough,glow)};batch.set(k,item)}
+ for(let i=1;i<vertices.length-1;i++)for(const p of [vertices[0],vertices[i],vertices[i+1]])item.a.push(...p);
+}
+function flushFaces(root){
+ const batch=faceQueues.get(root);if(!batch)return;
+ for(const {a,material} of batch.values()){const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(a,3));geometry.computeVertexNormals();root.add(new T.Mesh(geometry,material))}
+ faceQueues.delete(root);
+}
+const SHAPES={
+ sancheon:[[-1.43,.25,.79],[-1.29,.42,.91],[-1.03,.61,1.12],[-.73,.69,1.52],[-.44,.70,1.81],[-.20,.70,1.89]],
+ cheongryong:[[-1.43,.21,.77],[-1.32,.36,.87],[-1.04,.53,1.03],[-.72,.68,1.45],[-.36,.73,1.80],[-.08,.73,1.89]],
+ itx:[[-1.43,.50,1.26],[-1.34,.64,1.57],[-1.17,.70,1.82],[-.84,.70,1.89]],
+ mugunghwa:[[-1.43,.57,1.68],[-1.33,.68,1.83],[-1.12,.70,1.89]],
+ metro:[[-1.43,.58,1.67],[-1.36,.68,1.85],[-1.18,.72,1.89]]
+};
+function noseRing(x,w,t){const b=.66,v=Math.min(.13,(t-b)/3);return [[x,b,-w*.82],[x,b,w*.82],[x,b+v,w],[x,t-v,w],[x,t,w*.70],[x,t,-w*.70],[x,t-v,-w],[x,b+v,-w]]}
+function nose(ex,root,rear=false){
+ const profile=SHAPES[ex.shape],rings=profile.map(p=>noseRing(...p));
+ const fast=ex.shape==='sancheon'||ex.shape==='cheongryong';
+ for(let i=0;i<rings.length-1;i++){
+   for(let j=0;j<8;j++){
+     const n=(j+1)%8,glass=fast&&(ex.shape==='sancheon'?i===3:i===3||i===4)&&[3,4,5].includes(j);
+     const mask=!fast&&i===0&&[3,4,5].includes(j);
+     const c=glass||mask?0x172d40:ex.shape==='mugunghwa'&&j!==4?ex.accent:ex.shape==='itx'&&i<2?ex.stripe:ex.body;
+     face([rings[i][j],rings[i][n],rings[i+1][n],rings[i+1][j]],c,root,glass||mask?.12:.30,glass||mask?.19:.37);
+     if([2,6].includes(j)){
+       const zsign=j===2?1:-1, a=rings[i],b=rings[i+1],x1=profile[i][0],x2=profile[i+1][0],z1=zsign*profile[i][1],z2=zsign*profile[i+1][1];
+       const lo=ex.shape==='cheongryong'?.85:.78,hi=ex.shape==='cheongryong'?.90:Math.min(.98,profile[i][2]-.03);
+       const top1=Math.max(lo+.025,Math.min(hi,profile[i][2]-.02)),top2=Math.max(lo+.025,Math.min(hi,profile[i+1][2]-.02));
+       if(profile[i][2]>lo+.04)face([[x1,lo,z1+zsign*.004],[x2,lo,z2+zsign*.004],[x2,top2,z2+zsign*.004],[x1,top1,z1+zsign*.004]],ex.stripe,root);
+     }
    }
-   for(let z of [-.568,.568])for(let j=-2;j<=2;j++){
-     if(lead&&j<0&&(ex.shape==='sancheon'||ex.shape==='cheongryong'))continue;
-     box(.29,.28,.024,0x244c69,cx+j*.4,1.23,z,root);box(.25,.045,.028,0xa6d9e8,cx+j*.4,1.34,z,root)
-   }
-   if(ex.shape==='metro')for(let z of [-.585,.585])for(let j of [-.7,.7])box(.04,.74,.025,0x6d9b91,cx+j,1.0,z,root);
-   if(i!==2)box(.17,.12,.35,0x243b4d,cx+len/2+.09,.37,0,root);
-   for(let x of [cx-.8,cx,cx+.8]){if(lead&&x<cx&&ex.shape.includes('ryong'))continue;stud(x,1.65,.32,ex.body,root);stud(x,1.65,-.32,ex.body,root)}
  }
+ face(rings[0],fast?ex.body:ex.shape==='mugunghwa'?ex.accent:0x243946,root);flushFaces(root);
+ const last=profile[profile.length-1][0],width=1.43-last;
+ modelBox(width,1.11,ex.shape==='metro'?1.44:1.40,ex.body,last+width/2,1.245,0,root);
+ modelBox(width,.12,1.42,ex.stripe,last+width/2,.80,0,root);
+ if(fast){
+   for(let z of [-.17,.17])modelBox(.085,.075,.09,rear?0xe65043:0xffffff,-1.36,.83,z,root,.05,.3,rear?0xa82b2b:0xf8e8bc);
+   modelBox(.045,.047,.23,0xc8d5dc,-1.452,.735,0,root);
+ }else{
+   for(let z of [-.34,.34]){
+     modelBox(.045,.28,.30,0x1d3848,-1.455,1.39,z,root,.1,.2);
+     modelBox(.048,.075,.10,rear?0xe65043:0xffefaa,-1.462,.93,z,root,.05,.27,rear?0xa82b2b:0xffe6a0)
+   }
+   modelBox(.05,.08,.09,0xc94547,-1.461,.77,.37,root,.05,.3,0xad2525);
+   modelBox(.045,.11,1.03,ex.shape==='mugunghwa'?0xce4135:ex.stripe,-1.457,1.04,0,root);
+   const led=sign(ex.shape==='metro'?'2  순환':ex.shape==='itx'?'ITX 새마을':'무궁화호','#10202b','#ffdf68',.69,.135,root);led.rotation.y=-Math.PI/2;led.position.set(-1.466,1.60,0)
+ }
+ // Narrow windshield frame and roof panel seams reinforce the MOC style.
+ modelBox(.19,.025,.70,ex.accent,last+.16,1.90,0,root)
+}
+function trainWheel(x,z,parent){
+ const outward=z>0?1:-1;
+ const w=cylinder(.255,.255,.16,0x263642,x,.43,z,parent,14);w.rotation.x=Math.PI/2;
+ const rim=cylinder(.18,.18,.174,0x798a95,x,.43,z+outward*.018,parent,12);rim.rotation.x=Math.PI/2;
+ const hub=cylinder(.075,.075,.184,0x303d44,x,.43,z+outward*.026,parent,10);hub.rotation.x=Math.PI/2;
+}
+function bogies(root){
+ for(let bx of [-.88,.88]){
+   modelBox(.77,.17,1.06,0x3d4c5a,bx,.55,0,root);
+   for(let dx of [-.23,.23])for(let z of [-.62,.62])trainWheel(bx+dx,z,root);
+   for(let z of [-.68,.68]){
+     modelBox(.71,.12,.055,0x536270,bx,.50,z,root);
+     for(let dx of [-.24,.24]){modelBox(.10,.14,.072,0x344d5b,bx+dx,.56,z,root);modelBox(.13,.035,.08,0x9eabad,bx+dx,.61,z,root)}
+   }
+ }
+ modelBox(.53,.15,.82,0x45596b,0,.53,0,root);modelBox(.37,.11,.72,0x70828b,.53,.55,0,root)
+}
+function pantograph(root,x=0,z=0){
+ modelBox(.55,.07,.47,0x5a7179,x,1.96,z,root);
+ for(let s of [-1,1]){
+   const a=[x-.18,2.00,z+s*.13],b=[x+.18,2.21,z+s*.13],c=[x-.12,2.45,z+s*.13];
+   beam(a,b,.038,0x5e6e76,root);beam(b,c,.038,0x9aa8ab,root);
+   modelBox(.075,.07,.085,0xb25435,x-.18,1.99,z+s*.13,root)
+ }
+ modelBox(.13,.045,.82,0x283d49,x-.12,2.47,z,root)
+}
+function carDoors(root,ex,carIndex,locations){
+ for(let side of [-1,1])for(let center of locations){
+   const z=.713*side,group=new T.Group();group.position.set(center,0,z);root.add(group);
+   modelBox(.44,.92,.04,0x30485c,0,1.17,-.021*side,group,.1,.48);
+   modelBox(.36,.12,.07,0xa4adb4,0,.73,.01*side,group);
+   for(let dir of [-1,1]){
+     const leaf=new T.Group();leaf.position.set(dir*.105,0,0);group.add(leaf);
+     modelBox(.204,.91,.038,ex.body,0,1.17,.035*side,leaf);
+     modelBox(.155,.27,.045,0x294b69,0,1.42,.046*side,leaf,.06,.20);
+     modelBox(.205,.10,.040,ex.stripe,0,.87,.048*side,leaf);
+     modelBox(.027,.17,.046,0xe6c661,-dir*.065,1.13,.052*side,leaf);
+     movingDoors.push({ex:EXHIBITS.indexOf(ex),node:leaf,base:dir*.105,dir,travel:0,target:0})
+   }
+ }
+}
+function sideShell(root,ex,carIndex){
+ const doors=ex.shape==='metro'?[-.81,.81]:[.90];
+ modelBox(2.86,.12,1.40,ex.body,0,.70,0,root);
+ modelBox(2.84,.12,1.37,ex.body,0,1.84,0,root);
+ modelBox(2.69,.06,1.21,ex.accent,0,1.93,0,root);
+ modelBox(.08,1.08,1.37,ex.body,-1.39,1.25,0,root);
+ modelBox(.08,1.08,1.37,ex.body,1.39,1.25,0,root);
+ for(let side of [-1,1]){
+   let edges=[-1.38];for(const center of doors){edges.push(center-.23,center+.23)}edges.push(1.38);
+   for(let j=0;j<edges.length-1;j+=2){
+     const a=edges[j],b=edges[j+1],w=b-a,cx=(a+b)/2;if(w<=.02)continue;
+     modelBox(w,.44,.075,ex.body,cx,.96,side*.666,root);
+     modelBox(w,.14,.083,ex.stripe,cx,.86,side*.696,root);
+     modelBox(w,.13,.075,ex.body,cx,1.70,side*.666,root);
+     let n=Math.max(1,Math.floor(w/.31)),gap=w/n;
+     for(let j=0;j<n;j++){
+       const xx=a+gap*(j+.5);
+       modelBox(gap*.86,.39,.065,0x203e55,xx,1.40,.675*side,root,.09,.18);
+       modelBox(gap*.67,.27,.072,ex.shape==='cheongryong'?0x3c5874:0x42657c,xx,1.40,.681*side,root,.1,.2);
+       modelBox(gap*.72,.03,.078,0x91b8ca,xx,1.55,.687*side,root,.05,.32);
+       modelBox(.024,.51,.077,ex.body,a+gap*j,1.44,.69*side,root)
+     }
+   }
+   modelBox(2.76,.06,.04,ex.accent,0,.75,.707*side,root);
+ }
+ carDoors(root,ex,carIndex,doors)
+}
+function locoBody(root,ex){
+ nose(ex,root);
+ for(let side of [-1,1]){
+   modelBox(1.49,.94,.08,0xeee6d5,.62,1.23,side*.66,root);
+   modelBox(1.5,.18,.09,0xd84942,.62,.90,side*.706,root);
+   modelBox(1.46,.35,.08,0x2e5e9b,.62,1.48,side*.71,root);
+   for(let i=0;i<7;i++)modelBox(.06,.24,.04,0x263b4b,.20+i*.15,1.47,side*.758,root);
+ }
+ pantograph(root,.53)
+}
+function train(ex){
+ const root=new T.Group();root.position.set(ex.x,.26,ex.z);scene.add(root);trains.push(root);
+ const centers=[-3.02,0,3.02];
+ modelBox(8.8,.015,1.0,0x596b75,0,.285,0,root,.02,.88);
+ for(let i=0;i<3;i++){
+   const car=new T.Group();car.position.x=centers[i];root.add(car);
+   const head=i===0,tail=i===2&&ex.shape!=='mugunghwa';
+   if(tail)car.rotation.y=Math.PI;
+   bogies(car);
+   if(head&&ex.shape==='mugunghwa')locoBody(car,ex);
+   else{
+     if(head||tail){nose(ex,car,tail);
+       // Add the passenger half of the cab beyond the streamlined nose.
+       if(ex.shape!=='sancheon'){for(let side of [-1,1]){modelBox(.43,.32,.04,0x284a65,.65,1.39,side*.713,car,.12,.2);modelBox(.92,.12,.04,ex.stripe,.77,.86,side*.716,car)}}
+       // Animated platform doors are on the hollow passenger coaches.
+     }else sideShell(car,ex,i);
+     if(ex.shape==='sancheon'&&(head||tail)||ex.shape!=='sancheon'&&i===1){pantograph(car,head?.66:0)}
+   }
+   // Roof tiles / cooling grilles and exposed studs only over the full-height roof.
+   for(let x of head||tail?[.36,.84]:[-.95,0,.95])for(let z of [-.46,.46])stud(x,1.98,z,ex.body,car);
+   if(i===1||ex.shape==='metro'){modelBox(.53,.07,.56,0x9aaeb8,-.48,1.99,0,car);for(let j=0;j<4;j++)modelBox(.045,.035,.45,0x425e70,-.65+j*.105,2.035,0,car)}
+   if(i<2){
+     const cx=centers[i]+1.51;
+     for(let j=0;j<3;j++)modelBox(.038,.64,.98,0x344653,cx-.05+j*.05,1.20,0,root);
+     modelBox(.20,.12,.22,0x25394b,cx,.50,0,root)
+   }
+ }
+ // Vehicle model identification, readable directly from the aisle.
+ const label=sign(ex.short, '#24435b','#ffffff',.79,.18,root);label.position.set(.03,1.73,.716*(ex.side===-1?1:-1));if(ex.side===1)label.rotation.y=Math.PI;
  return root
 }
+function detailedTrack(ex){
+ // Rail heads, ties, clips, crushed-stone effect and model catenary.
+ for(let j=0;j<23;j++){
+   const x=ex.x-4.84+j*.44;modelBox(.16,.075,1.83,0x917961,x,.37,ex.z,scene,.05,.85);
+   for(let dz of [-.62,.62])modelBox(.105,.048,.14,0x43494e,x,.416,ex.z+dz,scene);
+   for(let dz of [-1.08,1.08])box(.13,.04,.11,0xa0acae,x,.34,ex.z+dz)
+ }
+ for(let dz of [-.62,.62]){modelBox(9.88,.045,.18,0x64727b,ex.x,.43,ex.z+dz,scene);modelBox(9.88,.03,.068,0xbcc9d0,ex.x,.464,ex.z+dz,scene,.65,.26)}
+ for(let dx of [-4.65,4.65]){
+   const x=ex.x+dx,z=ex.z-1.43;box(.12,2.8,.12,0x718997,x,1.72,z);
+   box(.09,.09,1.50,0x8197a0,x,3.10,z+.70);
+   beam([x,2.72,z],[x,3.10,z+.68],.04,0x7b9099,scene);
+   cylinder(.07,.07,.14,0xa88b68,x,3.02,ex.z,scene);
+ }
+ box(9.25,.021,.021,0x536d78,ex.x,2.98,ex.z);box(9.25,.018,.018,0x83949a,ex.x,3.16,ex.z);
+ for(let dx of [-3,-1.5,0,1.5,3])box(.012,.18,.012,0x687d86,ex.x+dx,3.07,ex.z);
+}
+// A miniature railway loop in the free exhibit bay.
+function makeDiorama(){
+ const root=new T.Group();root.position.set(8.8,0,7);scene.add(root);
+ brick(8.0,.62,4.8,0x507f69,0,.31,0,root,false);
+ box(7.85,.12,4.65,0x9cc580,0,.68,0,root);
+ const rx=3.13,rz=1.67,N=48;
+ for(let i=0;i<N;i++){
+   const a=i*Math.PI*2/N,b=(i+1)*Math.PI*2/N;
+   const tie=box(.075,.04,.42,0x826c54,rx*Math.cos(a),.78,rz*Math.sin(a),root);
+   tie.rotation.y=-Math.atan2(rz*Math.cos(a),-rx*Math.sin(a));
+   for(let dr of [-.14,.14]){
+     const x1=(rx+dr)*Math.cos(a),z1=(rz+dr)*Math.sin(a),x2=(rx+dr)*Math.cos(b),z2=(rz+dr)*Math.sin(b);
+     const r=box(Math.hypot(x2-x1,z2-z1)+.025,.04,.034,0xb5c6cc,(x1+x2)/2,.82,(z1+z2)/2,root);
+     r.rotation.y=-Math.atan2(z2-z1,x2-x1);
+   }
+ }
+ for(let i=0;i<4;i++){
+   const x=-1.8+i*1.15;brick(.68,.56,.7,[0xf0d291,0xe58467,0xcddfee,0xeac859][i],x,1.01,0,root,false);
+   brick(.79,.095,.79,0x315d73,x,1.34,0,root,false);box(.18,.25,.018,0x8aafcd,x,1.09,.36,root)
+ }
+ for(let i=0;i<5;i++){let x=-2.3+i*1.1,z=i%2?.73:-.73;cylinder(.065,.09,.22,0x967958,x,.84,z,root);cylinder(.04,.24,.48,0x429d69,x,1.13,z,root)}
+ for(let i=0;i<3;i++){
+   const car=new T.Group();root.add(car);dioramaMotion.push(car);
+   modelBox(.56,.25,.35,i===0?0x1f64a1:0xf4f0de,0,.20,0,car);
+   modelBox(.56,.06,.36,0xf0bc43,0,.12,0,car);
+   for(let z of [-.18,.18])for(let xx of [-.13,.13]){modelBox(.13,.1,.015,0x2d536c,xx,.25,z,car);const w=cylinder(.065,.065,.04,0x253848,xx,.075,z,car,8);w.rotation.x=Math.PI/2}
+ }
+ panel('움직이는 미니 철도',8.8,2.05,4.63,3.1,.48,'#47836d');addObstacle(8.8,7,8,4.8)
+}
+function animateTrains(dt,now){
+ for(const d of movingDoors){d.travel+=(d.target-d.travel)*Math.min(1,dt*7);if(Math.abs(d.target-d.travel)<.0005)d.travel=d.target;d.node.position.x=d.base+d.dir*d.travel*.20}
+ let phase=now*.00037;
+ for(let i=0;i<dioramaMotion.length;i++){
+   const a=phase-i*.245,x=3.13*Math.cos(a),z=1.67*Math.sin(a),car=dioramaMotion[i];car.position.set(x,.82,z);car.rotation.y=-Math.atan2(1.67*Math.cos(a),-3.13*Math.sin(a))
+ }
+}
+let cabinScene=null,cabinPos={x:0,z:4.5,yaw:0,pitch:0},cabinType=-1,pausedFrom='play';
+function buildCabin(i){
+ const ex=EXHIBITS[i],room=new T.Scene();room.background=new T.Color(0xe6eff2);
+ room.add(new T.HemisphereLight(0xfff7df,0x94a4ad,2.35));
+ const light=new T.DirectionalLight(0xffedd3,1.1);light.position.set(0,4,3);room.add(light);
+ const metro=ex.shape==='metro',seat=metro?0x47a477:ex.shape==='cheongryong'?0x51688b:ex.shape==='mugunghwa'?0xb1885d:0x497ca5;
+ box(3.4,.10,12,0xb9c4ca,0,-.06,0,room);box(1.04,.025,12,metro?0x9bbdb2:0xe5d7a3,0,.012,0,room);box(3.4,.12,12,0xf6f3e5,0,2.65,0,room);
+ for(let side of [-1,1]){
+   box(.13,.83,12,0xe5e7df,side*1.67,.415,0,room);
+   box(.14,.58,12,0xf3efe0,side*1.67,2.36,0,room);
+   for(let j=0;j<8;j++){
+     const z=-5.25+j*1.5;box(.12,1.28,.18,0xe7e9e5,side*1.67,1.47,z,room);
+     modelBox(.07,.91,1.22,0x7cb8d5,side*1.68,1.49,z+.67,room,.14,.17);
+     box(.12,.08,1.30,0xc3cfd3,side*1.61,1.91,z+.67,room)
+   }
+   if(metro){for(let j=0;j<3;j++){
+     const z=-3.8+j*3.8;box(.65,.16,2.78,seat,side*1.20,.48,z,room);box(.12,.48,2.78,seat,side*1.52,.73,z,room);
+     for(let k=0;k<4;k++)box(.62,.02,.025,0xcee1d4,side*1.20,.57,z-1.08+k*.72,room);
+     cylinder(.035,.035,2.34,0x97aeb8,side*.68,1.19,z,room);box(.06,.06,2.7,0xafc0c8,side*.64,2.27,z,room)
+   }}else for(let j=0;j<10;j++){
+     let z=-4.72+j*1.02;
+     for(let x of [.81,1.28]){
+       box(.40,.14,.54,seat,side*x,.47,z,room);box(.40,.59,.13,seat,side*x,.77,z+.24,room);box(.31,.17,.14,0xe5e8e0,side*x,1.02,z+.23,room);
+       box(.035,.09,.41,0x70868d,side*(x-.20),.68,z,room);box(.045,.08,.41,0x70868d,side*(x+.20),.68,z,room)
+     }
+     box(.12,.07,.80,0xa3b4be,side*1.59,2.17,z,room)
+   }
+ }
+ for(let z of [-5.99,5.99]){box(3.4,2.64,.13,0xd7e1e2,0,1.32,z,room);box(.94,2.05,.14,0x708fa4,0,1.02,z-Math.sign(z)*.08,room);panel(z<0?'객실 끝':'박물관으로 돌아가기 · E',0,2.34,z-Math.sign(z)*.11,1.7,.25,'#3c687c',room)}
+ for(let z=-5;z<=5;z+=2)box(.65,.035,1.45,0xfffbe7,0,2.58,z,room);
+ return room
+}
+const cabinCache=new Map();
+function activePos(){return state==='cabin'?cabinPos:p}
+function navigable(){return state==='play'||state==='cabin'}
+function exhibitNear(){if(state!=='play')return -1;const n=nearest();return n.kind==='station'&&n.d<=2.55?n.i:-1}
+function exhibitHUD(){
+ const i=exhibitNear(),inside=state==='cabin';
+ $('exhibitName').textContent=inside?EXHIBITS[cabinType].name+' · 모형 객실':i>=0?EXHIBITS[i].name+' · 체험 가능':'열차 가까이에서 체험할 수 있어요.';
+ for(let id of ['doorBtn','hornBtn','cabinBtn'])$(id).disabled=i<0;
+ $('doorBtn').textContent=i>=0&&movingDoors.some(d=>d.ex===i&&d.target===1)?'문 닫기':'문 열기';
+ $('exitCabinBtn').hidden=!inside;$('minimap').hidden=inside;
+}
+function toggleDoors(){const i=exhibitNear();if(i<0)return;const ds=movingDoors.filter(d=>d.ex===i);if(!ds.length)return;const target=ds[0].target?0:1;ds.forEach(d=>d.target=target);beep(target?560:390,target?380:590,.18);exhibitHUD();toast(EXHIBITS[i].name+' 모형의 출입문을 '+(target?'열어요.':'닫아요.'))}
+function horn(){if(exhibitNear()<0)return;unlockSound();if(!sound||!audio)return;try{const t=audio.currentTime,g=audio.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+.55);g.connect(audio.destination);for(let f of [220,330]){const o=audio.createOscillator();o.type='triangle';o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+.57)}}catch(e){}}
+function enterCabin(){const i=exhibitNear();if(i<0)return;
+ if(!cabinCache.has(i))cabinCache.set(i,buildCabin(i));
+ cabinType=i;cabinScene=cabinCache.get(i);cabinPos={x:0,z:4.7,yaw:0,pitch:0};
+ state='cabin';clearInput();overlays(null);$('interactBtn').textContent='복귀 · E';$('hint').textContent=EXHIBITS[i].name+' 모형 객실 · 통로를 걸어 보세요! E를 누르면 박물관으로 돌아갑니다.';exhibitHUD();renderer?.domElement.focus({preventScroll:true})
+}
+function leaveCabin(){if(state!=='cabin')return;state='play';clearInput();overlays(null);exhibitHUD();toast('박물관으로 돌아왔어요. 미션을 계속할 수 있어요!');renderer?.domElement.focus({preventScroll:true})}
+function updateCabin(dt){
+ const q=cabinPos;q.yaw+=(Number(has('turnRight'))-Number(has('turnLeft')))*dt*1.9;
+ const f=Number(has('forward'))-Number(has('back')),s=Number(has('right'))-Number(has('left')),v=Math.hypot(f,s)||1;
+ q.x=clamp(q.x+(Math.sin(q.yaw)*f+Math.cos(q.yaw)*s)*dt*2.3/v,-.49,.49);q.z=clamp(q.z+(-Math.cos(q.yaw)*f+Math.sin(q.yaw)*s)*dt*2.3/v,-5.35,5.35)
+}
+
 function makeKey(parent){const g=new T.Group();parent.add(g);let ring=new T.Mesh(new T.TorusGeometry(.22,.08,8,16),mat(0xf5c34d));g.add(ring);box(.13,.60,.13,0xf5c34d,0,-.47,0,g);box(.27,.11,.13,0xffdf7f,.12,-.65,0,g);box(.20,.11,.13,0xffdf7f,.08,-.47,0,g);return g}
 function buildScene(){
  T=window.THREE;scene=new T.Scene();scene.background=new T.Color(0xd9edf6);scene.fog=new T.Fog(0xd9edf6,23,64);camera=new T.PerspectiveCamera(73,1,.06,80);camera.rotation.order='YXZ';
- renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(1.45,window.devicePixelRatio||1));renderer.outputColorSpace=T.SRGBColorSpace;renderer.domElement.tabIndex=0;$('view').appendChild(renderer.domElement);
- scene.add(new T.HemisphereLight(0xf7fcff,0x9aac9a,2.0));const sun=new T.DirectionalLight(0xffefd0,2.1);sun.position.set(-8,18,10);scene.add(sun);
+ renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(1.45,window.devicePixelRatio||1));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.domElement.tabIndex=0;$('view').appendChild(renderer.domElement);
+ scene.add(new T.HemisphereLight(0xf7fcff,0x9aac9a,2.0));const sun=new T.DirectionalLight(0xffefd0,2.1);sun.position.set(-8,18,10);scene.add(sun);const fill=new T.DirectionalLight(0xc4e7ff,.85);fill.position.set(10,10,-8);scene.add(fill);
  // Welcome hall and colored rail exhibit bays. Bright, completely enclosed collision space.
  box(32,.25,30,0xc8dbe1,0,-.17,0);for(let i=-8;i<8;i++)for(let j=-7;j<8;j++)box(1.96,.045,1.96,(i+j)%2===0?0xdce9e7:0xc8dbdc,i*2+1,-.025,j*2,scene);
  box(32,.04,6,0x9cc6d9,0,.01,11);box(4.8,.04,29.8,0xe7ddc2,0,.019,0);
@@ -162,8 +420,7 @@ function buildScene(){
  for(let i=0;i<EXHIBITS.length;i++){
    const e=EXHIBITS[i];
    brick(10.25,.28,3.6,0x6a94aa,e.x,.14,e.z,scene,false);box(10.1,.06,3.42,0xb9c9c9,e.x,.31,e.z);
-   for(let j=0;j<17;j++)box(.14,.07,1.72,0x8e7b65,e.x-4.6+j*.56,.39,e.z);
-   for(let dz of [-.62,.62])box(9.7,.08,.07,0x586879,e.x,.45,e.z+dz);
+   detailedTrack(e);
    train(e);addObstacle(e.x,e.z,10.25,3.6);
    // Large labeled exhibit sign at the rear of each model.
    const signGroup=new T.Group();signGroup.position.set(e.x+e.side*1.5,0,e.z-1.48);scene.add(signGroup);
@@ -180,16 +437,12 @@ function buildScene(){
    const plate=box(.8,.08,.6,0xf2c54f,0,1.68,0,pod);
    stations.push({x:sx,z:sz,name:e.name,category:e.category,pod,key,plate});
  }
- // Welcome area: little block-built rail signal and benches outside movement avenue.
- const signal=new T.Group();signal.position.set(8,0,7);scene.add(signal);brick(1.3,.25,1,0x315e78,0,.125,0,signal,false);box(.24,2.3,.24,0x577f92,0,1.25,0,signal);box(.72,1.2,.38,0x294a60,0,2.45,0,signal);
- for(let i=0;i<3;i++){const lamp=cylinder(.19,.19,.1,[0xe85e49,0xf8cb4c,0x65c97a][i],0,2.77-i*.36,.24,signal);lamp.rotation.x=Math.PI/2}
- addObstacle(8,7,1.3,1.0);panel('환영합니다!',8,3.3,6.8,3,.64,'#4f9275');
- for(let x of [7,11]){brick(2.3,.18,.70,0xe8aa4b,x,.55,10.0,scene,false);box(.17,.5,.6,0x547b94,x-.9,.25,10);box(.17,.5,.6,0x547b94,x+.9,.25,10);addObstacle(x,10,2.3,.7)}
+ makeDiorama();
  batchStatic();resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe($('stage'));setupLook(renderer.domElement);
 }
 function batchStatic(){
  if(!T.InstancedMesh)return;
- const keep=new Set([exitLight]);exitDoor.traverse(n=>keep.add(n));
+ const keep=new Set([exitLight]);exitDoor.traverse(n=>keep.add(n));for(const d of movingDoors)d.node.traverse(n=>keep.add(n));for(const c of dioramaMotion)c.traverse(n=>keep.add(n));
  for(const st of stations){st.key.traverse(n=>keep.add(n));keep.add(st.plate)}
  scene.updateMatrixWorld(true);const groups=new Map();
  scene.traverse(n=>{if(!n.isMesh||keep.has(n)||Array.isArray(n.material)||n.material.map)return;const id=n.geometry.uuid+':'+n.material.uuid;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(n)});
@@ -204,7 +457,7 @@ function unlockSound(){if(!sound)return;try{if(!audio)audio=new (window.AudioCon
 function beep(f,end=f,d=.13){if(!sound||!audio)return;try{const t=audio.currentTime,o=audio.createOscillator(),gain=audio.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);gain.gain.setValueAtTime(.05,t);gain.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gain).connect(audio.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 function clearInput(){input.clear();document.querySelectorAll('[data-hold]').forEach(b=>b.classList.remove('active'))}
 function has(k){return [...input.values()].includes(k)}
-function overlays(which){for(let id of ['intro','quiz','paused','won'])$(id).hidden=id!==which;$('hud').hidden=which==='intro';$('pauseBtn').disabled=state==='intro'||state==='won'||state==='quiz';$('resetBtn').disabled=state==='intro';$('interactBtn').disabled=state!=='play';if(state!=='play')clearInput()}
+function overlays(which){for(let id of ['intro','quiz','paused','won'])$(id).hidden=id!==which;$('hud').hidden=which==='intro';$('pauseBtn').disabled=state==='intro'||state==='won'||state==='quiz';$('resetBtn').disabled=state==='intro';$('interactBtn').disabled=!navigable();if(!navigable())clearInput();exhibitHUD()}
 function toast(s){$('toast').textContent=s;$('toast').hidden=false;toastUntil=performance.now()+3500;$('announce').textContent=s}
 function timeText(){const sec=Math.floor(elapsed);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
 function updateHUD(){
@@ -220,15 +473,15 @@ function assignQuestions(){
 function reset(){
  p={x:0,z:12,yaw:0,pitch:0};elapsed=0;keys=new Set();wrongCount=0;current=-1;feedbackLocked=false;quizSolved=false;usedQuestionAttempts=0;assignQuestions();
  for(const st of stations){st.key.visible=true;st.plate.material=mat(0xf2c54f)}
- if(exitDoor)exitDoor.position.x=0;state='play';overlays(null);$('toast').hidden=true;updateHUD();if(renderer)renderer.domElement.focus({preventScroll:true});toast('반가워요! 지도에서 가까운 전시관으로 가 보세요.')
+ for(const d of movingDoors){d.target=d.travel=0;d.node.position.x=d.base}cabinType=-1;pausedFrom='play';if(exitDoor)exitDoor.position.x=0;state='play';overlays(null);$('toast').hidden=true;updateHUD();if(renderer)renderer.domElement.focus({preventScroll:true});toast('반가워요! 지도에서 가까운 전시관으로 가 보세요.')
 }
 async function start(){
  if($('startBtn').disabled)return;$('startBtn').disabled=true;$('loadMsg').textContent='3D 박물관을 준비하고 있어요…';unlockSound();
- try{await loadThree();if(!renderer)buildScene();reset();$('loadMsg').textContent=''}catch(e){$('loadMsg').textContent='시작할 수 없어요: '+e.message+' (WebGL 지원 브라우저를 사용해 주세요.)';if(renderer){try{renderer.dispose();renderer.domElement.remove()}catch(_){}renderer=null;stations=[];obstacles=[];materials.clear();geometries.clear()}}
+ try{await loadThree();if(!renderer)buildScene();reset();$('loadMsg').textContent=''}catch(e){$('loadMsg').textContent='시작할 수 없어요: '+e.message+' (WebGL 지원 브라우저를 사용해 주세요.)';if(renderer){try{renderer.dispose();renderer.domElement.remove()}catch(_){}renderer=null;stations=[];obstacles=[];movingDoors.length=0;trains.length=0;dioramaMotion.length=0;materials.clear();geometries.clear();metalMats.clear();cabinCache.clear()}}
  finally{$('startBtn').disabled=false}
 }
 function nearest(){let best={kind:null,d:Infinity};for(let i=0;i<stations.length;i++){const s=stations[i],d=Math.hypot(p.x-s.x,p.z-s.z);if(d<best.d)best={kind:'station',i,d}}let d=Math.hypot(p.x,p.z+13.45);if(d<best.d)best={kind:'exit',d};return best}
-function interact(){if(state!=='play')return;unlockSound();const n=nearest();if(n.d>2.15){toast('퀴즈 단말기나 황금 출입문에 가까이 가 보세요!');return}
+function interact(){if(state==='cabin'){leaveCabin();return}if(state!=='play')return;unlockSound();const n=nearest();if(n.d>2.15){toast('퀴즈 단말기나 황금 출입문에 가까이 가 보세요!');return}
  if(n.kind==='exit'){if(keys.size===5){win();return}toast('열쇠를 '+(5-keys.size)+'개 더 모아야 해요!');return}
  if(keys.has(n.i)){toast(stations[n.i].name+'의 열쇠는 이미 모았어요.');return}
  openQuiz(n.i)
@@ -245,11 +498,11 @@ function answer(j,b){if(state!=='quiz'||quizSolved||feedbackLocked||b.disabled)r
 function claim(){if(state!=='quiz'||!quizSolved||current<0||keys.has(current))return;keys.add(current);stations[current].key.visible=false;stations[current].plate.material=mat(0x68bf7e);const name=stations[current].name;current=-1;state='play';overlays(null);updateHUD();beep(670,1050,.24);toast(keys.size===5?'모든 열쇠를 찾았어요! 북쪽 황금 출입문으로 가요!':name+' 열쇠 획득! '+keys.size+'/5');renderer?.domElement.focus({preventScroll:true})}
 function closeQuiz(){if(state!=='quiz'||quizSolved)return;current=-1;state='play';overlays(null);renderer?.domElement.focus({preventScroll:true})}
 function win(){if(state!=='play'||keys.size!==5)return;state='won';exitDoor.position.x=4.2;overlays('won');$('winText').textContent='다섯 열쇠를 모으고 출입문을 열었어요! 탐험 시간 '+timeText()+'. 훌륭한 철도 탐험가예요.';beep(440,880,.4);$('againBtn').focus()}
-function pause(){if(state==='play'){state='paused';overlays('paused')}else if(state==='paused'){state='play';overlays(null);renderer?.domElement.focus({preventScroll:true})}}
+function pause(){if(navigable()){pausedFrom=state;state='paused';overlays('paused')}else if(state==='paused'){state=pausedFrom;overlays(null);if(state==='cabin'){$('hint').textContent='객실 통로를 걸어 보세요. E를 누르면 박물관으로 돌아갑니다.';$('interactBtn').textContent='복귀 · E'}renderer?.domElement.focus({preventScroll:true})}}
 function restart(){if(state==='intro')return;reset()}
 function setupLook(cv){
- let drag=null;cv.addEventListener('pointerdown',e=>{if(state!=='play'||(e.pointerType==='mouse'&&e.button!==0))return;cv.focus({preventScroll:true});drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
- cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||state!=='play')return;p.yaw+=(e.clientX-drag.x)*.006;p.pitch=clamp(p.pitch-(e.clientY-drag.y)*.004,-.65,.55);drag.x=e.clientX;drag.y=e.clientY});
+ let drag=null;cv.addEventListener('pointerdown',e=>{if(!navigable()||(e.pointerType==='mouse'&&e.button!==0))return;cv.focus({preventScroll:true});drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!navigable())return;const q=activePos();q.yaw+=(e.clientX-drag.x)*.006;q.pitch=clamp(q.pitch-(e.clientY-drag.y)*.004,-.65,.55);drag.x=e.clientX;drag.y=e.clientY});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(event,()=>drag=null);
 }
 function drawMap(){
@@ -265,22 +518,22 @@ function update(dt){
  const near=n.d<=2.15;
  $('interactBtn').classList.toggle('ready',near);$('interactBtn').textContent=near?(n.kind==='exit'?'출입문 · E':keys.has(n.i)?'완료 · E':'퀴즈 · E'):'조사 · E';
  $('hint').textContent=near?(n.kind==='exit'?(keys.size===5?'황금 출입문을 열어요!':'열쇠 '+(5-keys.size)+'개가 더 필요해요.'):stations[n.i].name+' · '+(keys.has(n.i)?'열쇠 수집 완료!':stations[n.i].category+' 퀴즈를 풀어요!')):keys.size===5?'모두 모았어요! 지도 위쪽 황금 출입문으로 가요.':'지도에서 전시관을 찾고, 노란 단말기에 가까이 가요.';
- $('time').textContent=timeText();drawMap();
+ $('time').textContent=timeText();drawMap();exhibitHUD();
 }
-function render(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(state==='play')update(dt);if(now>toastUntil)$('toast').hidden=true;
- if(renderer){try{for(let i=0;i<stations.length;i++){const k=stations[i].key;if(k.visible){k.rotation.y=now*.0018;k.position.y=2.24+Math.sin(now*.003+i)*.08}}camera.position.set(p.x,1.65,p.z);camera.rotation.set(p.pitch,-p.yaw,0);renderer.render(scene,camera)}catch(e){console.error(e);state='intro';overlays('intro');$('loadMsg').textContent='3D 화면에 오류가 발생했습니다. 페이지를 새로고침해 주세요.';return}}
+function render(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(state==='play')update(dt);else if(state==='cabin')updateCabin(dt);if(navigable())animateTrains(dt,now);if(now>toastUntil)$('toast').hidden=true;
+ if(renderer){try{for(let i=0;i<stations.length;i++){const k=stations[i].key;if(k.visible){k.rotation.y=now*.0018;k.position.y=2.24+Math.sin(now*.003+i)*.08}}const inCabin=state==='cabin'||(state==='paused'&&pausedFrom==='cabin'),q=inCabin?cabinPos:p;camera.position.set(q.x,1.65,q.z);camera.rotation.set(q.pitch,-q.yaw,0);renderer.render(inCabin?cabinScene:scene,camera)}catch(e){console.error(e);state='intro';overlays('intro');$('loadMsg').textContent='3D 화면에 오류가 발생했습니다. 페이지를 새로고침해 주세요.';return}}
  requestAnimationFrame(render)
 }
-window.addEventListener('keydown',e=>{if(keymap[e.code]&&state==='play'){e.preventDefault();input.set('k'+e.code,keymap[e.code])}if(e.repeat)return;if(e.code==='KeyE'&&state==='play'){e.preventDefault();interact()}if((e.code==='KeyP'||e.code==='Escape')&&(state==='play'||state==='paused')){e.preventDefault();pause()}if(e.code==='KeyF'){e.preventDefault();fullScreen()}});
+window.addEventListener('keydown',e=>{if(keymap[e.code]&&navigable()){e.preventDefault();input.set('k'+e.code,keymap[e.code])}if(e.repeat)return;if(e.code==='KeyE'&&navigable()){e.preventDefault();interact()}if((e.code==='KeyP'||e.code==='Escape')&&(navigable()||state==='paused')){e.preventDefault();pause()}if(e.code==='KeyF'){e.preventDefault();fullScreen()}});
 window.addEventListener('keyup',e=>input.delete('k'+e.code));
-window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')pause()});
-document.querySelectorAll('[data-hold]').forEach(b=>{b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(state!=='play')return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}input.set('p'+e.pointerId,b.dataset.hold);b.classList.add('active')});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>{input.delete('p'+e.pointerId);b.classList.remove('active')})});
+window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{if(document.hidden&&navigable())pause()});
+document.querySelectorAll('[data-hold]').forEach(b=>{b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(!navigable())return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}input.set('p'+e.pointerId,b.dataset.hold);b.classList.add('active')});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>{input.delete('p'+e.pointerId);b.classList.remove('active')})});
 async function fullScreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else{const shell=document.querySelector('.shell');if(shell.requestFullscreen)await shell.requestFullscreen();else toast('브라우저에서 전체화면을 켜 주세요.')}}catch(e){toast('전체화면이 제한되어 있어요. 독립 실행 HTML에서 다시 시도해 주세요.')}resize()}
-$('startBtn').onclick=start;$('guideBtn').onclick=()=>$('guideText').hidden=!$('guideText').hidden;$('continueBtn').onclick=claim;$('closeQuiz').onclick=closeQuiz;$('pauseBtn').onclick=pause;$('resumeBtn').onclick=pause;$('againBtn').onclick=restart;$('resetBtn').onclick=restart;$('interactBtn').onclick=interact;$('fullBtn').onclick=fullScreen;$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'♪ 소리':'♪ 음소거';$('soundBtn').setAttribute('aria-pressed',String(sound));if(sound)unlockSound()};
+$('doorBtn').onclick=toggleDoors;$('hornBtn').onclick=horn;$('cabinBtn').onclick=enterCabin;$('exitCabinBtn').onclick=leaveCabin;$('startBtn').onclick=start;$('guideBtn').onclick=()=>$('guideText').hidden=!$('guideText').hidden;$('continueBtn').onclick=claim;$('closeQuiz').onclick=closeQuiz;$('pauseBtn').onclick=pause;$('resumeBtn').onclick=pause;$('againBtn').onclick=restart;$('resetBtn').onclick=restart;$('interactBtn').onclick=interact;$('fullBtn').onclick=fullScreen;$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'♪ 소리':'♪ 음소거';$('soundBtn').setAttribute('aria-pressed',String(sound));if(sound)unlockSound()};
 requestAnimationFrame(render);
 </script></body></html>'''
 
-components.html(GAME_HTML, height=870, scrolling=True)
-st.download_button("독립 실행 HTML 받기 (전체화면 플레이)", GAME_HTML, file_name="brick_rail_museum.html", mime="text/html", on_click="ignore")
+components.html(GAME_HTML, height=935, scrolling=True)
+st.download_button("독립 실행 HTML 받기 (전체화면 플레이)", GAME_HTML, file_name="brick_rail_museum_v2.html", mime="text/html", on_click="ignore")
 with st.expander("배포 및 조작 안내"):
-    st.markdown("**배포:** 이 파일과 requirements.txt (내용: streamlit)를 GitHub에 올리고 Streamlit Community Cloud에서 실행 파일을 지정하세요.\n\n**PC:** W/A/S/D 이동 · 마우스 드래그 또는 ←/→ 회전 · E 조사 · P 일시 정지. **모바일:** 하단 버튼 및 화면 드래그.\n\n3D 그래픽을 위한 Three.js는 공개 CDN에서 불러오므로 인터넷 연결이 필요합니다.")
+    st.markdown("**배포:** 이 파일과 requirements.txt (내용: streamlit)를 GitHub에 올리고 Streamlit Community Cloud에서 실행 파일을 지정하세요.\n\n**PC:** W/A/S/D 이동 · 마우스 드래그 또는 ←/→ 회전 · E 조사 · P 일시 정지. **모바일:** 하단 버튼 및 화면 드래그.\n\n열차 옆 단말기 가까이에서 문 열기, 경적, 객실 탐방 버튼을 사용할 수 있습니다. 객실은 별도 체험 공간이며 E로 돌아갑니다.\n\n3D 그래픽을 위한 Three.js는 공개 CDN에서 불러오므로 인터넷 연결이 필요합니다.")
